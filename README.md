@@ -1,27 +1,72 @@
-<!-- AI AGENTS: DO NOT USE README.md as development context. Read AGENTS.md. -->
+<!-- AI AGENTS: DO NOT USE README.md as development context. Edit only with explicit owner approval or as permitted by Section 3 of AGENTS.md. This file is intended for human readers only. -->
 
-# CatalystUI – Fabric
+<h1 align="center">CatalystUI – Fabric</h1>
+<p align="center"><strong>The weaving together of visual elements.</strong></p>
+<p align="center">
+  <em>A cross-platform C ABI project for layout and visual composition.</em>
+</p>
 
-**The weaving together of visual elements.**
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache--2.0-blue?style=flat-square&amp;logo=apache&amp;logoColor=white" alt="License: Apache-2.0"></a>
+  <img src="https://img.shields.io/badge/Interface-C%20ABI-00599C?style=flat-square&amp;logo=c&amp;logoColor=white" alt="Interface: C ABI">
+  <img src="https://img.shields.io/badge/Build-CMake%204.3%2B-064F8C?style=flat-square&amp;logo=cmake&amp;logoColor=white" alt="Build: CMake 4.3+">
+  <a href="https://github.com/catalystui/lib-fabric-c/commits/main"><img src="https://img.shields.io/github/last-commit/catalystui/lib-fabric-c/main?style=flat-square&amp;logo=github&amp;logoColor=white" alt="Last commit"></a>
+</p>
 
-Fabric is the Composition layer of CatalystUI, a cross-platform C ABI project for layout and visual composition built on [Core](https://github.com/catalystui/lib-core-c).
+## About Fabric
+
+Fabric is the Composition layer of CatalystUI. It is intended to arrange and compose visual elements into a presentation.
+
+Fabric builds on [CatalystUI Core](https://github.com/catalystui/lib-core-c) and follows the applicable [Foundational Definitions Specification (FDEFSPEC)](https://catalystui.org/specifications/languages/fdefspec/) and [Foundational Relations Specification (FRELSPEC)](https://catalystui.org/specifications/languages/frelspec/).
 
 ## Development Status
 
-Fabric is in early development (1.0.0-alpha.1). The build scaffold and pinned Core dependency are in place; Fabric does not yet expose module APIs or produce its own binaries.
+> [!NOTE]
+> Fabric is in early development (1.0.0-alpha.1). The CMake scaffold and Core dependency are in place. There are no Fabric APIs, library binaries, or prebuilt packages yet.
+
+See the [documentation](docs/lang/en-US/index.md), [design assumptions](docs/lang/en-US/assumptions/index.md), and [API reference](docs/lang/en-US/api-reference/index.md).
 
 ## Getting Started
 
-Use Git, CMake 4.3 or later, and the C/C++ toolchain required by your selected preset.
+### Building from Source
 
-```sh
+The repository uses **CMake 4.3 or later**, Git, and a C/C++ toolchain appropriate for the selected build preset.
+
+Clone the repository along with its shared build infrastructure:
+
+```powershell
 git clone --recurse-submodules https://github.com/catalystui/lib-fabric-c.git
-cd lib-fabric-c
+Set-Location lib-fabric-c
 cmake --list-presets
 ```
 
-If already cloned, run `git submodule update --init --recursive`. Choose a configure and build preset for your target. Fabric reuses Core when a parent project provides `Catalyst::catalyst`; otherwise, it fetches the pinned revision (`v1.0.0-beta.5` by default) or uses a compatible installed package when `CATALYST_FABRIC_USE_INSTALLED_CORE=ON`. Set `CATALYST_CORE_REVISION` to override the source revision.
+If the repository has already been cloned, initialize its submodule with:
+
+```powershell
+git submodule update --init --recursive
+```
+
+Choose a configure and build preset appropriate for your host and toolchain. For example, on Apple Silicon with the required Xcode toolchain:
+
+```powershell
+cmake --preset aclang17-darwin24.6-arm64
+cmake --build --preset aclang17-darwin24.6-arm64-release
+```
+
+Preset availability depends on the host and installed toolchain; it does not establish verified runtime support.
+
+## Core Dependency
+
+CMake reuses the parent project's `Catalyst::catalyst` target if available. Otherwise it fetches Core at `v1.0.0-beta.5` by default. Set `CATALYST_CORE_REVISION` to select a different source revision.
+
+To use a compatible installed Core package instead, configure with `-DCATALYST_FABRIC_USE_INSTALLED_CORE=ON` and set `CMAKE_PREFIX_PATH` to the installation prefix.
+
+## AI-Assisted Development
+
+Fabric is developed with AI assistance under human direction. AI coding agents assist with implementation and repository maintenance, while the project owner defines the model, requirements, and design decisions.
+
+AI-assisted contributions are subject to the same expectations for correctness, maintainability, attribution, and licensing as human-written contributions. Their presence does not imply independent line-by-line human review.
 
 ## License
 
-Distributed under the [Apache License 2.0](LICENSE).
+The original source code and documentation in this repository are licensed under the [Apache License 2.0](LICENSE).
