@@ -22,7 +22,7 @@ Fabric builds on [CatalystUI Core](https://github.com/catalystui/lib-core-c) and
 ## Development Status
 
 > [!NOTE]
-> Fabric is in early development (1.0.0-alpha.1). The CMake scaffold and Core dependency are in place. There are no Fabric APIs, library binaries, or prebuilt packages yet.
+> Fabric is in early development (1.0.0-alpha.1); the `FABFRLIB` composition-frame module is available as a static and shared library. It accepts already-resolved bounds and does not compute layout.
 
 See the [documentation](docs/lang/en-US/index.md), [design assumptions](docs/lang/en-US/assumptions/index.md), and [API reference](docs/lang/en-US/api-reference/index.md).
 

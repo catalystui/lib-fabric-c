@@ -15,7 +15,14 @@
         {
             "title": "API Reference",
             "path": "/api-reference",
-            "alignment": "block"
+            "alignment": "block",
+            "children": [
+                {
+                    "title": "FABFRLIB",
+                    "path": "/api-reference/fabfrlib",
+                    "alignment": "block"
+                }
+            ]
         }
     ]
 }
